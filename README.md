@@ -1,8 +1,8 @@
-ASP.NET Core 10.0 – Database First with Entity Framework Core
+## ASP.NET Core 10.0 – Database First with Entity Framework Core
 
 This project demonstrates the Database-First approach using Entity Framework Core in an ASP.NET Core 10.0 application. The database schema is used as the source of truth, and Entity Framework Core is used to generate entity models and a DbContext from an existing SQL Server database.
 
-Project Overview
+## Project Overview
 
 In this application, Entity Framework Core reverse engineering (scaffolding) is used to create models from an existing database. This approach is commonly used when working with legacy databases, predefined schemas, or systems where the database is managed independently from the application code.
 
@@ -26,16 +26,16 @@ Automatically generate entity classes
 
 Keep the database schema as the primary design reference
 
-Scaffolding Command
+## Scaffolding Command
 
 The database models were generated using the following EF Core command:
 
 Scaffold-DbContext "Server=YOUR_SERVER;Database=YOUR_DATABASE;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
 
 
-Note: TrustServerCertificate=True is commonly required for local SQL Server instances due to self-signed certificates.
 
-Configuration
+
+## Configuration
 
 Store the database connection string in appsettings.json:
 
@@ -45,7 +45,7 @@ Store the database connection string in appsettings.json:
   }
 }
 
-Project Structure
+## Project Structure
 
 Models/ – Entity classes generated from the database
 
@@ -61,7 +61,7 @@ Database schema controlled by DBAs
 
 Rapid development over a stable data model
 
-Important Notes
+## Important Notes
 
 Re-running scaffolding may overwrite generated files
 
