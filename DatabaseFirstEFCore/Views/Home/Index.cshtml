@@ -9,10 +9,29 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+@{
+    if (TempData["create"] != null)
+    {
+        <div class="alert alert-warning" role="alert">
+            @TempData["create"]
+        </div>
+	}
+    if (TempData["edit"] != null)
+    {
+        <div class="alert alert-warning" role="alert">
+            @TempData["edit"]
+        </div>
+    }
+    if (TempData["delete"] != null)
+    {
+        <div class="alert alert-warning" role="alert">
+            @TempData["delete"]
+        </div>
+	}
+}
 <table class="table">
-    <thead>
+    <thead class="table-dark">
         <tr>
-            
             <th>
                 @Html.DisplayNameFor(model => model.StudentName)
             </th>
@@ -34,7 +53,6 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
-                
             <td>
                 @Html.DisplayFor(modelItem => item.StudentName)
             </td>
@@ -50,7 +68,7 @@
             <td>
                 @Html.DisplayFor(modelItem => item.City)
             </td>
-            <td>
+            <td class="accordion-collapse">
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
                 <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>

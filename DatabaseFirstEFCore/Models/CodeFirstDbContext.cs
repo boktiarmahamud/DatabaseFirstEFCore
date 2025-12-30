@@ -20,8 +20,9 @@ public partial class CodeFirstDbContext : DbContext
     public virtual DbSet<Student> Students { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-
-        => optionsBuilder.UseSqlServer(" Server=DESKTOP-3GPS97J\\SQLEXPRESS; Database=CodeFirstDb; Trusted_Connection=True; TrustServerCertificate=True; ");
+    {
+        optionsBuilder.UseSqlServer(" Server=DESKTOP-3GPS97J\\SQLEXPRESS; Database=CodeFirstDb; Trusted_Connection=True; TrustServerCertificate=True; ");
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
